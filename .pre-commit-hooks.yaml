@@ -1,0 +1,20 @@
+- id: check-migration-filenames
+  name: migration file names (timestamp, no collision)
+  entry: check-migration-filenames --staged
+  language: python
+  pass_filenames: false
+  always_run: true
+
+- id: check-rls-initplan
+  name: RLS policies keep the auth.<fn>() initplan
+  entry: check-rls-initplan
+  language: python
+  pass_filenames: false
+  files: \.sql$
+
+- id: check-swallowed-errors
+  name: no swallowed errors in EXCEPTION WHEN OTHERS
+  entry: check-swallowed-errors --staged
+  language: python
+  pass_filenames: false
+  files: \.sql$

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ducks-devtools"
+version = "0.1.0"
+description = "Migration lints for Supabase/Postgres and a Lottie image downscaler, from the Ducks app."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["supabase", "postgres", "rls", "migrations", "lint", "pre-commit", "lottie"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.optional-dependencies]
+lottie = ["numpy>=1.24", "Pillow>=10"]
+test = ["pytest>=8", "numpy>=1.24", "Pillow>=10"]
+
+[project.scripts]
+check-migration-filenames = "ducks_devtools.migration_filenames:main"
+check-rls-initplan = "ducks_devtools.rls_initplan:main"
+check-swallowed-errors = "ducks_devtools.swallowed_errors:main"
+lottie-downscale = "ducks_devtools.lottie_downscale:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

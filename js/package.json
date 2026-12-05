@@ -1,0 +1,20 @@
+{
+  "name": "ducks-devtools-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-width PNG previews of HTML mocks, and a Skottie pixel comparison for Lottie files.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": {
+    "mobile-preview": "./mobile-preview.mjs",
+    "lottie-compare": "./lottie-compare.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "canvaskit-wasm": "^0.41.0",
+    "playwright": "^1.60.0"
+  }
+}
